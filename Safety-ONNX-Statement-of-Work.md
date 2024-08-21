@@ -1,51 +1,3 @@
-ONNX Workgroup
-
-Statement of Work
-
-ONNX Safety-related profile Workgroup
-
-July 19, 2024
-
-Contents
-
-[1 Introduction [2](#introduction)](#introduction)
-
-[1.1 Terms [2](#terms)](#terms)
-
-[1.2 Contents [2](#contents)](#contents)
-
-[1.3 Main objectives [2](#main-objectives)](#main-objectives)
-
-[2 Workgroup Activities
-[3](#workgroup-activities)](#workgroup-activities)
-
-[A1: Elicitation of industrial needs and requirements
-[3](#a1-elicitation-of-industrial-needs-and-requirements)](#a1-elicitation-of-industrial-needs-and-requirements)
-
-[A2: Consolidate Requirements for the ONNX profile
-[4](#a2-consolidate-requirements-for-the-onnx-profile)](#a2-consolidate-requirements-for-the-onnx-profile)
-
-[A3: Definition of the Scope of the ONNX Safety related profile
-[4](#a3-definition-of-the-scope-of-the-onnx-safety-related-profile)](#a3-definition-of-the-scope-of-the-onnx-safety-related-profile)
-
-[A4: Analysis of the ONNX standard
-[5](#a4-analysis-of-the-onnx-standard)](#a4-analysis-of-the-onnx-standard)
-
-[A5: Elaboration of the specification guidelines
-[5](#a5-elaboration-of-the-specification-guidelines)](#a5-elaboration-of-the-specification-guidelines)
-
-[A6: Development of the ONNX Safety-related profile - semantics
-[6](#a6-development-of-the-onnx-safety-related-profile---semantics)](#a6-development-of-the-onnx-safety-related-profile---semantics)
-
-[A7: Development of the ONNX Satefy-related profile - format
-[6](#a7-development-of-the-onnx-satefy-related-profile---format)](#a7-development-of-the-onnx-satefy-related-profile---format)
-
-[A8: Verification of the ONNX Safety-related profile
-[6](#a8-verification-of-the-onnx-safety-related-profile)](#a8-verification-of-the-onnx-safety-related-profile)
-
-[A9: Validation of the ONNX Safety-related profile
-[7](#a9-validation-of-the-onnx-safety-related-profile)](#a9-validation-of-the-onnx-safety-related-profile)
-
 # Introduction
 
 ## Terms
@@ -100,9 +52,9 @@ model\...
 This section presents the different activities of the workgroup. Their
 dependencies are expressed via their inputs/outputs.
 
-### A1: Elicitation of industrial needs and requirements {#a1-elicitation-of-industrial-needs-and-requirements .unnumbered}
+### A1 - Elicitation of industrial needs and requirements
 
-#### Objectives {#objectives .unnumbered}
+#### Objectives
 
 -   Elicit end-users needs related to the ONNX format, i.e., What are
     the activities using ONNX models?, What are the evidences required
@@ -119,22 +71,22 @@ dependencies are expressed via their inputs/outputs.
 Clarify the expectation of end-users. Ensure that the requirements for
 ONNX are traceable to one or several end-users' needs.
 
-#### Inputs {#inputs .unnumbered}
+#### Inputs
 
 -   Certification standards (e.g., ARP6983, ISO/DPAS 8800,
     ECSS-E-HB-40-02A DIR1, etc.)
 
 -   Company-specific requirements
 
-#### Outputs {#outputs .unnumbered}
+#### Outputs
 
 -   D1.a.\<x\>: End users needs and requirements for domain \<x\>.
 
-#### Detailed activities {#detailed-activities .unnumbered}
+#### Detailed activities
 
 The activities defined below are per domain.
 
-##### End-Users Needs Elicitation {#end-users-needs-elicitation .unnumbered}
+##### End-Users Needs Elicitation
 
 -   UNAct1: Definition of the *Trained Model Description (TMD)* artefact
     (e.g., the Machine Learning Model Description (MLMD) in ARP6983)
@@ -160,7 +112,7 @@ The activities defined below are per domain.
 
 -   UNAct6: Expression of the needs
 
-##### *ONNX Requirements Expression* {#onnx-requirements-expression .unnumbered}
+##### *ONNX Requirements Expression*
 
 The activities below take the end-user needs as inputs
 
@@ -209,9 +161,9 @@ The activities below take the end-user needs as inputs
 -   In the TMD, it should be possible to indicate the meaning of each
     dimension of the tensors
 
-### A2: Consolidate Requirements for the ONNX profile {#a2-consolidate-requirements-for-the-onnx-profile .unnumbered}
+### A2: Consolidate Requirements for the ONNX profile
 
-#### Objectives {#objectives-1 .unnumbered}
+#### Objectives
 
 -   Consolidate, filter, and prioritize the requirements identified for
     the different industrial domains in D1.a.\<x\>.
@@ -220,38 +172,38 @@ The activities below take the end-user needs as inputs
     semantics from requirements aimed at facilitating / supporting other
     development assurance activities.
 
-#### Rationale {#rationale .unnumbered}
+#### Rationale
 
 The ONNX Safety-related profile must be unique whereas the needs comes
 from different industrial domains, referring different certification
 standards. This activity is aimed at defining a consensual and
 consistent set of requirements.
 
-#### Inputs {#inputs-1 .unnumbered}
+#### Inputs
 
 -   D1.a.\<x\>: End users needs and requirements for domain \<x\>.
 
-#### Outputs {#outputs-1 .unnumbered}
+#### Outputs
 
 -   (D2.a) ONNX safety-related Profile Requirements
 
-#### Detailed activities {#detailed-activities-1 .unnumbered}
+#### Detailed activities
 
-##### Consolidation of requirements {#consolidation-of-requirements .unnumbered}
+##### Consolidation of requirements
 
 -   CRAct1: Consolidation and fusion of semantically equivalent
     requirements
 
 -   CRAct2: Grouping and prioritization of requirements
 
-### A3: Definition of the Scope of the ONNX Safety related profile {#a3-definition-of-the-scope-of-the-onnx-safety-related-profile .unnumbered}
+### A3: Definition of the Scope of the ONNX Safety related profile
 
-#### Objectives {#objectives-2 .unnumbered}
+#### Objectives
 
 -   Selection of the set of operators and constructs to be considered in
     the Safety-related profile.
 
-#### Rationale {#rationale-1 .unnumbered}
+#### Rationale
 
 In order to keep the effort reasonable and maximize or chance to produce
 useful results within a reasonable time frame, we propose to work on a
@@ -259,17 +211,17 @@ restricted set of operators and constructs. This set will be defined
 according to the actual needs of the end-users (i.e., the models they
 want to implement).
 
-#### Inputs {#inputs-2 .unnumbered}
+#### Inputs
 
 -   End user use cases
 
-#### Outputs {#outputs-2 .unnumbered}
+#### Outputs
 
 -   (D3.a) Safety-related Profile Scope Definition
 
-#### Detailed activities {#detailed-activities-2 .unnumbered}
+#### Detailed activities
 
-##### Definition of the Safety-related Standard Scope {#definition-of-the-safety-related-standard-scope .unnumbered}
+##### Definition of the Safety-related Standard Scope
 
 -   DSCAct1: Identification/definition of the Safety-related industrial
     use case reference models
@@ -281,16 +233,16 @@ want to implement).
     Safety-related profile, from the reference models possibly augmented
     with necessary additional operators and constructs.
 
-### A4: Analysis of the ONNX standard {#a4-analysis-of-the-onnx-standard .unnumbered}
+### A4: Analysis of the ONNX standard
 
-#### Objectives {#objectives-3 .unnumbered}
+#### Objectives
 
 -   Identify the parts of the standard that need to be updated /
     clarified / modified in order to comply with the Safety-related
     Profile Requirements defined in D2.a, for the subset of the standard
     identified in D3.a.
 
-#### Rationales {#rationales-1 .unnumbered}
+#### Rationales
 
 Once the requirements for the format are defined, the work consists to
 find what needs to be described, improved, fixed,\... in the existing
@@ -301,20 +253,20 @@ if required. These proposals may be applicable to a whole part of the
 standard e.g. a recommendation may concern the documentation of all
 operators).
 
-#### Inputs {#inputs-3 .unnumbered}
+#### Inputs
 
 -   (D2.a) Requirements applicable to the ONNX profile
 
 -   (D3.a) Safety-related Profile Scope Definition
 
-#### Outputs {#outputs-3 .unnumbered}
+#### Outputs
 
 -   (D4.a) ONNX Analysis and Recommendations for the Safety-related
     Profile
 
-#### Detailed activities {#detailed-activities-3 .unnumbered}
+#### Detailed activities
 
-##### Analysis of the ONNX standard {#analysis-of-the-onnx-standard .unnumbered}
+##### Analysis of the ONNX standard
 
 -   AnaAct1: Analysis of the compliance of the ONNX standard with
     respect to each of the requirements and identification of
@@ -323,58 +275,58 @@ operators).
 -   AnaAct2: Provision of recommendations, solutions, guidance to modify
     the ONNX standard.
 
-### A5: Elaboration of the specification guidelines {#a5-elaboration-of-the-specification-guidelines .unnumbered}
+### A5: Elaboration of the specification guidelines
 
-#### Objectives {#objectives-4 .unnumbered}
+#### Objectives
 
 State of the Art and proposal of guidelines for the specification of the
 graph and operators to comply with D4.a.
 
-#### Rationales {#rationales-2 .unnumbered}
+#### Rationales
 
 Various approaches and notations may be used to specify the graph and
 operators in a formal way. This activity is aimed at proposing a
 solution acceptable with respect to the end-users needs and
 requirements.
 
-#### Inputs {#inputs-4 .unnumbered}
+#### Inputs
 
 -   (D2.a) Requirements applicable to the ONNX profile
 
-#### Outputs {#outputs-4 .unnumbered}
+#### Outputs
 
 -   (D5.a) Specification Guidelines
 
-#### Detailed activities {#detailed-activities-4 .unnumbered}
+#### Detailed activities
 
-##### Prototype guidelines {#prototype-guidelines .unnumbered}
+##### Prototype guidelines
 
 -   ProAct1: Elaborate a first set of (informal + formal) specification
     guidelines and apply them on a few operators (e.g., conv) and
     constructs in order to discussed and reviewed by the workgroup
 
-##### Elaborate guidelines {#elaborate-guidelines .unnumbered}
+##### Elaborate guidelines
 
 -   • ElaAct1: Elaborate the final set of guidelines (including
     notation, presentation of the specification, etc. to ensure a
     consistent presentation of the specification)
 
-### A6: Development of the ONNX Safety-related profile - semantics {#a6-development-of-the-onnx-safety-related-profile---semantics .unnumbered}
+### A6: Development of the ONNX Safety-related profile - semantics
 
-#### Objectives {#objectives-5 .unnumbered}
+#### Objectives
 
 Development of the ONNX Safety-related profile semantics to address
 issues identified in (D4.a), using the formalism and approach defined in
 D5.a
 
-#### Inputs {#inputs-5 .unnumbered}
+#### Inputs
 
 -   (D4.a) ONNX Analysis and Recommendations for the Safety-related
     Profile
 
 -   (D5.a) Formal Specification Guidelines
 
-#### Outputs {#outputs-5 .unnumbered}
+#### Outputs
 
 -   (D6.a) ONNX Safety-related profile (graph execution part)
 
@@ -384,36 +336,36 @@ D5.a
 
 Detailed activities *To be completed.*
 
-### A7: Development of the ONNX Satefy-related profile - format {#a7-development-of-the-onnx-satefy-related-profile---format .unnumbered}
+### A7: Development of the ONNX Satefy-related profile - format
 
-#### Objectives {#objectives-6 .unnumbered}
+#### Objectives
 
 Development of the ONNX Safety-related exchange format in compliance
 with the recommendations given in (D4.a).
 
-#### Inputs {#inputs-6 .unnumbered}
+#### Inputs
 
 -   (D4.a) ONNX Analysis for the Safety-related Profile
 
 -   ONNX standard
 
-#### Outputs {#outputs-6 .unnumbered}
+#### Outputs
 
 -   (D7.a) ONNX Safety-related profile format
 
-#### Detailed activities {#detailed-activities-5 .unnumbered}
+#### Detailed activities
 
 *To be completed.*
 
-### A8: Verification of the ONNX Safety-related profile {#a8-verification-of-the-onnx-safety-related-profile .unnumbered}
+### A8: Verification of the ONNX Safety-related profile
 
-#### Objectives {#objectives-7 .unnumbered}
+#### Objectives
 
 Verification of the ONNX Safety-related profile vs the requirements
 expressed in (D2.a), the recommendations identified in (D4.a) and the
 guidelines defined in (D5.a)
 
-#### Inputs {#inputs-7 .unnumbered}
+#### Inputs
 
 -   (D4.a) ONNX Analysis and Recommendations for the Safety-related
     Profile
@@ -428,20 +380,20 @@ guidelines defined in (D5.a)
 
 -   (D7.a) ONNX Safety-related profile format
 
-#### Outputs {#outputs-7 .unnumbered}
+#### Outputs
 
 -   (D8.a) ONNX Safety-related profile verification report
 
 Detailed activities *To be completed.*
 
-### A9: Validation of the ONNX Safety-related profile {#a9-validation-of-the-onnx-safety-related-profile .unnumbered}
+### A9: Validation of the ONNX Safety-related profile
 
-#### Objectives {#objectives-8 .unnumbered}
+#### Objectives
 
 Validation of the ONNX Safety-related profile vs the End-users needs
 expressed in the various per domain D1.a.\<x\> documents.
 
-#### Inputs {#inputs-8 .unnumbered}
+#### Inputs
 
 -   D1.a.\<x\>: End users needs and requirements for domain \<x\>.
 
@@ -453,7 +405,7 @@ expressed in the various per domain D1.a.\<x\> documents.
 
 -   (D7.a) ONNX Safety-related profile format
 
-#### Outputs {#outputs-8 .unnumbered}
+#### Outputs
 
 -   (D9.a) ONNX Safety-related profile validation report
 
