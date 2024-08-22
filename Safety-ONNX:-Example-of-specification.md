@@ -115,6 +115,25 @@ $$\begin{gathered}
     \mbox{\texttt{Y}}[b, c, m, n] = \sum_{c_i=0}^{W.C_{in}-1} \sum_{k_h=0}^{W.H-1} \sum_{k_w=0}^{W.W-1} \\ (\mbox{\texttt{X}}[b,c_i,m \cdot \mbox{\texttt{strides[0]}}+k_h\cdot \mbox{\texttt{dilation[0]}}, n \cdot \mbox{\texttt{strides[1]}}+k_w\cdot \mbox{\texttt{dilations[1]}}] \times \mbox{\texttt{W}}[c, c_i, k_h, k_w]) \\ + \mbox{\texttt{B}}[c_i]
 \end{gathered}$$
 
+Where
+
+-   $b$ is the batch index in $[0,Y.B-1]$ and $Y.B$ is the batch size of
+    the output `Y`
+
+-   $c$ is the data channel in $[0,Y.C-1]$ and $Y.C$ is the number of
+    data channels of the output `Y`
+
+-   $m$ in $[0,Y.H-1]$ (resp. $n$ in $[0,Y.W-1]$) is the index of the
+    first (resp. second) spatial axis of the output `Y`
+
+-   $W.C_{in}$ is the number of input channels of kernel `W`
+
+-   $W.H$ and $W.W$ are the sizes of the two spatial axis of tensor `W`
+
+-   attributes `strides` and `dilations` are described later in this
+    section.
+
+
 
 #### Formal specification
 
