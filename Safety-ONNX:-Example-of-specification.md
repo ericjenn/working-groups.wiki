@@ -118,18 +118,14 @@ $$\begin{gathered}
 
 Where
 
--   $b$ is the batch index in $[0,Y.B-1]$ and $Y.B$ is the batch size of
-    the output `Y`
+-   $b$ is the batch index in $[0,Y.B-1]$ and $Y.B$ is the batch size of the output `Y`
 
--   $c$ is the data channel in $[0,Y.C-1]$ and $Y.C$ is the number of
-    data channels of the output `Y`
+-   $c$ is the data channel in $[0,Y.C-1]$ and $Y.C$ is the number of data channels of the output `Y`
 
--   $m$ in $[0,Y.H-1]$ (resp. $n$ in $[0,Y.W-1]$) is the index of the
-    first (resp. second) spatial axis of the output `Y`
+-   $m$ in $[0,Y.H-1]$ (resp. $n$ in $[0,Y.W-1]$) is the index of the first (resp. second) spatial axis of the output `Y`
 
 -   $W.C_{in}$ is the number of input channels of kernel `W`
 
 -   $W.H$ and $W.W$ are the sizes of the two spatial axis of tensor `W`
 
--   attributes `strides` and `dilations` are described later in this
-    section.
+-   attributes `strides` and `dilations` are described later in this section.
