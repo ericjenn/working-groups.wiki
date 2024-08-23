@@ -117,13 +117,13 @@ $$\begin{gathered}
 
 Where
 
-- $b$ is the batch index in $[0,Y.B-1]$ and $Y.B$ is the batch size of
+- $b$ is the batch index, $b \in [0,Y.B-1]$ and $Y.B$ is the batch size of
   the output `Y`
 
-- $c$ is the data channel in $[0,Y.C-1]$ and $Y.C$ is the number of data
+- $c$ is the data channel, $c \in [0,Y.C-1]$ and $Y.C$ is the number of data
   channels of the output `Y`
 
-- $m$ in $[0,Y.H-1]$ (resp. $n$ in $[0,Y.W-1]$) is the index of the
+- $m \in [0,Y.H-1]$ (resp. $n \in [0,Y.W-1]$) is the index of the
   first (resp. second) spatial axis of the output `Y`
 
 - $W.C_{in}$ is the number of input channels of kernel `W`
@@ -167,9 +167,8 @@ where
 
     - Rationale: We only consider 2 spatial axes.
 
-2.  Consistency between the number of channels of `X`, `W`, `B`, and
-    `Y`. <span id="it:channel_consist"
-    label="it:channel_consist"></span>
+2. <a name="channel_consist"></a> Consistency between the number of channels of `X`, `W`, `B`, and
+    `Y`.  
 
     - Statement: $X.C=Y.C=W.C_{in}=B.C$
 
@@ -177,14 +176,17 @@ where
       $X.C=Y.C=W.C_{in}\cdot\mbox{\texttt{groups}}$ when
       $\mbox{\texttt{groups}}=1$.
 
-3.  Consistency between the shape of tensors `X`, `W`, `Y` and
+3. <a name="shape_consist"></a> Consistency between the shape of tensors `X`, `W`, `Y` and
     attributes `pads`, `dilations` and `strides`
     <span id="it:shape_consist" label="it:shape_consist"></span>
 
     - Statement: If parameter `pads` is not empty
-      $$\floor*{\frac{L.H-(\mbox{\texttt{dilations[0]}} \times W.H-1)}{\mbox{\texttt{stride[0]}}}} +1 = \mbox{\texttt{Y.H}} \mbox{ with }  L.H=X.H+\mbox{\texttt{pads[0]}}+\mbox{\texttt{pads[2]}}$$
+ 
+       *  $$\lfloor{\frac{L.H-(\mbox{\texttt{dilations[0]}} \times W.H-1)}{\mbox{\texttt{stride[0]}}}} \rfloor +1 = \mbox{\texttt{Y.H}} \mbox{ with }  L.H=X.H+\mbox{\texttt{pads[0]}}+\mbox{\texttt{pads[2]}}$$
+  
       and
-      $$\floor*{\frac{L.W-(\mbox{\texttt{dilations[1]}} \times W.W-1)}{\mbox{\texttt{stride[1]}}}} +1 = \mbox{\texttt{Y.W}}  \mbox{ with } L.W=X.W+\mbox{\texttt{pads[1]}}+\mbox{\texttt{pads[3]}}$$
+ 
+       * $$\lfloor{\frac{L.W-(\mbox{\texttt{dilations[1]}} \times W.W-1)}{\mbox{\texttt{stride[1]}}}} \rfloor +1 = \mbox{\texttt{Y.W}}  \mbox{ with } L.W=X.W+\mbox{\texttt{pads[1]}}+\mbox{\texttt{pads[3]}}$$
 
     - Rationale: The size of the output is determined by the number of
       times the kernel can be applied on a given spatial axis.
@@ -213,15 +215,11 @@ Optionally,
 ###### Constraints
 
 1.  Consistency between the number of channels of `X`, `W`,`B`, and `Y`,
-    see constraint <a href="#sec:conv_x" data-reference-type="ref"
-    data-reference="sec:conv_x">3.2.1</a>-<a href="#it:channel_consist" data-reference-type="ref"
-    data-reference="it:channel_consist">[it:channel_consist]</a>
+     [see constraint (2) of X](#channel_consist)
 
 2.  Consistency between the shape of tensors `X`, `W`, `Y` and
-    attributes `pads`, `dilations` and `strides`. See constraint
-    <a href="#sec:conv_x" data-reference-type="ref"
-    data-reference="sec:conv_x">3.2.1</a>-<a href="#it:shape_consist" data-reference-type="ref"
-    data-reference="it:shape_consist">[it:shape_consist]</a>
+    attributes `pads`, `dilations` and `strides`. [See constraint (3) of X](#shape_consist)
+   
 
 3.  Axis denotations
 
@@ -237,13 +235,11 @@ Optionally,
 Tensor `B` is the optional bias. The shape of the bias tensor is
 $(B.C \times 1)$.
 
+
 ###### Constraints
 
 1.  Consistency between the number of channels of `X`, `W`,`B`, and `Y`,
-    see constraint <a href="#sec:conv_x" data-reference-type="ref"
-    data-reference="sec:conv_x">3.2.1</a>-<a href="#it:channel_consist" data-reference-type="ref"
-    data-reference="it:channel_consist">[it:channel_consist]</a>
-
+    [see constraint (2) of X](#channel_consist)
 #### Attributes
 
 ##### `strides`: integer (optional, default value 1)
@@ -276,10 +272,7 @@ attribute</figcaption>
     - Rationale: Striding is done on each spatial axis.
 
 2.  Consistency between the shape of tensors `X`, `W`, `Y` and
-    attributes `pads`, `dilations` and `strides`. See constraint
-    <a href="#sec:conv_x" data-reference-type="ref"
-    data-reference="sec:conv_x">3.2.1</a>-<a href="#it:shape_consist" data-reference-type="ref"
-    data-reference="it:shape_consist">[it:shape_consist]</a>
+    attributes `pads`, `dilations` and `strides`. [See constraint (3) of X](#shape_consist)
 
 ##### `auto_pad` : string (default is `NOTSET`)
 
@@ -428,10 +421,7 @@ attribute (2D tensor)</figcaption>
       beginning and one for the end.
 
 5.  Consistency between the shape of tensors `X`, `W`, `Y` and
-    attributes `pads`, `dilations` and `strides`. See constraint
-    <a href="#sec:conv_x" data-reference-type="ref"
-    data-reference="sec:conv_x">3.2.1</a>-<a href="#it:shape_consist" data-reference-type="ref"
-    data-reference="it:shape_consist">[it:shape_consist]</a>
+    attributes `pads`, `dilations` and `strides`. [See constraint (3) of X](#shape_consist)
 
 ##### `dilations`: list of ints (default is 1 along each spatial axis)
 
@@ -474,10 +464,7 @@ attribute</figcaption>
     - Rationale: Dilations shall be defined for all spatial axes of `W`.
 
 3.  Consistency between the shape of tensors `X`, `W`, `Y` and
-    attributes `pads`, `dilations` and `strides`. See constraint
-    <a href="#sec:conv_x" data-reference-type="ref"
-    data-reference="sec:conv_x">3.2.1</a>-<a href="#it:shape_consist" data-reference-type="ref"
-    data-reference="it:shape_consist">[it:shape_consist]</a>
+    attributes `pads`, `dilations` and `strides`. [See constraint (3) of X](#shape_consist)
 
 ##### `group`: int (default value is 1) 
 
@@ -557,10 +544,7 @@ $(Y.B \times Y.C \times Y.H \times Y.W)$ where
 ###### Constraints.
 
 1.  Consistency between the shape of tensors `X`, `W`, `Y`, attributes
-    `pads` and `strides`, see constraint
-    <a href="#sec:conv_x" data-reference-type="ref"
-    data-reference="sec:conv_x">3.2.1</a>-<a href="#it:shape_consist" data-reference-type="ref"
-    data-reference="it:shape_consist">[it:shape_consist]</a>
+    `pads` and `strides`, [see constraint (3) of X](#shape_consist)
 
 #### Formal specification
 
